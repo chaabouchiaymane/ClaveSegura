@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Contraseñas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <button class="theme-toggle"></button>
+
+  <div class="container">
+    <header>
+      <h1>ClaveSegura</h1>
+      <p>Fácil, rápido y seguro</p>
+    </header>
+
+    <div class="card">
+      <div class="row">
+        <label for="length">Longitud:</label>
+        <input type="range" id="length" min="4" max="32" value="12">
+        <span id="length-display">12</span>
+      </div>
+
+      <div class="options">
+        <label><input type="checkbox" id="uppercase" checked> Mayúsculas</label>
+        <label><input type="checkbox" id="lowercase" checked> Minúsculas</label>
+        <label><input type="checkbox" id="numbers" checked> Números</label>
+        <label><input type="checkbox" id="symbols" checked> Símbolos</label>
+      </div>
+
+      <div class="actions">
+        <button id="generate">Generar</button>
+        <button id="copy">Copiar</button>
+      </div>
+
+      <div class="result" id="result"></div>
+    </div>
+
+    <footer>
+     
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const lengthSlider = document.getElementById('length');
+    const lengthDisplay = document.getElementById('length-display');
+    lengthSlider.addEventListener('input', () => {
+      lengthDisplay.textContent = lengthSlider.value;
+    });
+  </script>
+</body>
+</html>

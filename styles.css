@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --turquoise: rgb(0, 179, 179);
+  --bg-dark: #121d26;
+  --card-dark: #1c2a34;
+  --text-dark: #e0e7ff;
+  --muted-dark: #a0aec0;
+  --glass-dark: rgba(255,255,255,0.05);
+  --bg-light: #f0fdfa;
+  --card-light: #ffffff;
+  --text-light: #1a1a1a;
+  --muted-light: #64748b;
+  --glass-light: rgba(0,0,0,0.05);
+  --accent: var(--turquoise);
+  --transition-duration: 0.6s;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  transition: background var(--transition-duration) ease, color var(--transition-duration) ease;
+  padding: 20px;
+}
+
+body.light-mode { background: var(--bg-light); color: var(--text-light); }
+
+#particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+
+.container { max-width: 600px; width: 100%; z-index: 1; animation: fadeIn 1s ease forwards; }
+
+header { text-align: center; margin-bottom: 25px; animation: slideDown 1s ease forwards; }
+
+header h1 { font-size: 2.2rem; margin-bottom: 8px; color: var(--accent); font-weight: 700; letter-spacing: 0.8px; }
+
+header p { color: var(--muted-dark); font-weight: 500; transition: color var(--transition-duration) ease; }
+body.light-mode header p { color: var(--muted-light); }
+
+.card {
+  background: var(--card-dark);
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+  animation: popIn 0.8s ease forwards;
+  transform: scale(0.8);
+  transition: background var(--transition-duration) ease, box-shadow var(--transition-duration) ease;
+}
+body.light-mode .card { background: var(--card-light); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+.row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 1rem; flex-wrap: wrap; }
+#length { flex: 1; }
+
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; animation: fadeIn 1.2s ease forwards; font-weight: 500; }
+.options label { color: var(--muted-dark); cursor: pointer; transition: color var(--transition-duration) ease; }
+.options label:hover { color: var(--accent); }
+body.light-mode .options label { color: var(--muted-light); }
+
+.actions { display: flex; gap: 10px; margin-bottom: 15px; animation: slideUp 1s ease forwards; flex-wrap: wrap; }
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background var(--transition-duration) ease;
+  font-size: 1rem;
+  flex: 1;
+  min-width: 100px;
+}
+button:hover { transform: scale(1.07); box-shadow: 0 0 15px var(--accent); }
+
+.result {
+  background: var(--glass-dark);
+  padding: 18px;
+  border-radius: 14px;
+  font-family: 'Courier New', monospace;
+  word-break: break-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  animation: glow 2s infinite alternate;
+  transition: background var(--transition-duration) ease;
+}
+body.light-mode .result { background: var(--glass-light); }
+
+footer { margin-top: 25px; text-align: center; color: var(--muted-dark); font-size: 0.9rem; animation: fadeIn 1.5s ease forwards; font-weight: 500; transition: color var(--transition-duration) ease; }
+body.light-mode footer { color: var(--muted-light); }
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 179, 179, 0.5);
+  transition: transform 0.3s ease, background var(--transition-duration) ease;
+  z-index: 10;
+}
+.theme-toggle:hover { transform: rotate(25deg) scale(1.1); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes glow { from { box-shadow: 0 0 5px rgba(0,179,179,0.5); } to { box-shadow: 0 0 20px rgba(0,179,179,1); } }
+
+@media (max-width: 768px) {
+  .card { padding: 20px; }
+  header h1 { font-size: 1.8rem; }
+  .options { grid-template-columns: 1fr; }
+  .row { flex-direction: column; align-items: flex-start; }
+  .actions { flex-direction: column; }
+  button { width: 100%; }
+  .result { font-size: 1rem; padding: 15px; }
+}
+
+@media (max-width: 480px) {
+  header h1 { font-size: 1.5rem; }
+  .result { font-size: 0.9rem; padding: 12px; }
+}
